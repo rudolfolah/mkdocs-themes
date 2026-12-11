@@ -24,24 +24,23 @@
   <header class="masthead">
     <div class="masthead-inner">
       <a class="top-link" href="{{ home_url|e }}">{{ config.site_name|e }}</a>
+      {% if nav %}
+      <details class="site-index">
+        <summary>Documentation</summary>
+        <nav class="site-nav" aria-label="Documentation">
+          {{ navigation.tree(nav) }}
+        </nav>
+      </details>
+      {% endif %}
       {% if 'search' in config.plugins %}
       <form class="search" role="search" action="{{ 'search.html'|url|e }}" method="get">
         <label class="visually-hidden" for="{{ search_id }}">Search documentation</label>
-        <input type="search" id="{{ search_id }}" name="q" placeholder="Search documentation" required>
-        <button type="submit">Search</button>
+        <input type="search" id="{{ search_id }}" name="q" placeholder="Search" required>
       </form>
       {% endif %}
     </div>
   </header>
   <div class="document-frame">
-    {% if nav %}
-    <details class="site-index">
-      <summary>Site Index</summary>
-      <nav class="site-nav" aria-label="Site index">
-        {{ navigation.tree(nav) }}
-      </nav>
-    </details>
-    {% endif %}
     <main id="main-content" tabindex="-1">
       {% include 'toc.html' %}
       {% block content %}{% if page %}{{ page.content }}{% endif %}{% endblock %}

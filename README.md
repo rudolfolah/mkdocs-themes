@@ -168,7 +168,7 @@ Change `theme.name` in `example/mkdocs.yml` to preview the same content in any t
 
 ### perldoc
 
-![Perldoc theme with a page contents block above the manual text](screenshots/perldoc.png)
+![Perldoc-inspired theme with a blue documentation bar and an inline contents list](screenshots/perldoc.png)
 
 ### php-manual
 
