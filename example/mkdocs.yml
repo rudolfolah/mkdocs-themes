@@ -2,7 +2,7 @@ site_name: Classic Theme Demo
 site_description: The same documentation in themes inspired by classic manuals and API references.
 site_author: Classic Theme Demo contributors
 site_url: https://example.org/
-repo_url: https://example.org/classic-themes/
+repo_url: https://github.com/rudolfolah/mkdocs-themes
 edit_uri: edit/main/example/docs/
 copyright: Copyright © Classic Theme Demo contributors
 docs_dir: docs

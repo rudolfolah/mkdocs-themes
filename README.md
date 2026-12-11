@@ -80,6 +80,10 @@ manual: User Commands Manual
   `docs_dir` or an HTTP(S) URL for `download`.
   See the [package example](example/docs/packages/preview-style.md).
 
+Browse the [live theme gallery](https://rudolfolah.github.io/mkdocs-themes/).
+Each theme serves the same example at its own URL prefix, such as
+[`/gnu-info/`](https://rudolfolah.github.io/mkdocs-themes/gnu-info/).
+
 Run the demo from the checkout:
 
 ```sh
