@@ -3,6 +3,32 @@
 {% set is_search_page = true %}
 {% block content %}
 <h1>Search</h1>
+<script>
+if (!window.Worker) {
+  // MkDocs' non-worker search loader expects jQuery and an absolute /search path.
+  // Load its scripts directly and resolve the search directory against this site.
+  window.$ = window.$ || {};
+  window.$.getScript = function (url) {
+    var handlers = {};
+    var script = document.createElement('script');
+    script.src = url;
+    script.onload = function () {
+      if (url === joinUrl(base_url, 'search/worker.js')) {
+        window.base_path = joinUrl(base_url, 'search/');
+      }
+      if (handlers.done) handlers.done();
+    };
+    script.onerror = function (event) {
+      if (handlers.fail) handlers.fail(null, null, event);
+    };
+    document.head.appendChild(script);
+    return {
+      done: function (callback) { handlers.done = callback; return this; },
+      fail: function (callback) { handlers.fail = callback; return this; }
+    };
+  };
+}
+</script>
 <p>Use the Search panel to find topics in the documentation.</p>
 {% endblock %}
 {% block search_results %}
