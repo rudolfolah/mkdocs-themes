@@ -1,7 +1,11 @@
 {% extends 'main.html' %}
 {% set global_title = 'Search' %}
-{% set search_query_id = 'mkdocs-search-query' %}
+{% set is_search_page = true %}
 {% block content %}
 <h1>Search</h1>
-<div id="mkdocs-search-results" data-no-results-text="No results found" aria-live="polite">Searching...</div>
+<p>Use the Search panel to find topics in the documentation.</p>
+{% endblock %}
+{% block search_results %}
+<div id="mkdocs-search-results" data-no-results-text="No results found" aria-live="polite" hidden>Searching...</div>
+<noscript><p class="search-note">Search requires JavaScript.</p></noscript>
 {% endblock %}

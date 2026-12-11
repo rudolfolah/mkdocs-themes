@@ -1,7 +1,10 @@
 {% import 'nav.html' as navigation with context %}
 {% set home_url = (nav.homepage.url|url) if nav and nav.homepage else base_url %}
 {% set page_title = page.title if page and page.title else global_title|default(none) %}
-{% set search_id = search_query_id|default('site-search') %}
+{% set is_search_page = is_search_page|default(false) %}
+{% set has_search = 'search' in config.plugins %}
+{% set has_outline = page and page.toc %}
+{% set search_id = 'mkdocs-search-query' if is_search_page else 'site-search' %}
 <!doctype html>
 <html lang="{{ config.theme.locale.language|e }}">
 <head>
@@ -25,22 +28,39 @@
     <header>
       <div class="titlebar">{{ config.site_name|e }}</div>
       <div class="toolbar">
-        <nav class="page-links" aria-label="Page navigation">
+        <nav class="page-links" aria-label="Topic navigation">
           <a class="top-link" href="{{ home_url|e }}">Home</a>
-          {% if page and page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url|e }}">Previous</a>{% endif %}
-          {% if page and page.next_page %}<a rel="next" href="{{ page.next_page.url|url|e }}">Next</a>{% endif %}
-          {% if nav or (page and page.toc) %}<a href="#contents-pane">Contents</a>{% endif %}
+          {% if page and page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url|e }}">Previous topic</a>{% endif %}
+          {% if page and page.next_page %}<a rel="next" href="{{ page.next_page.url|url|e }}">Next topic</a>{% endif %}
+          {% if nav %}<a href="#contents-pane">Contents</a>{% endif %}
         </nav>
-        {% if 'search' in config.plugins %}
-        <form class="search" role="search" action="{{ 'search.html'|url|e }}" method="get">
-          <label for="{{ search_id }}">Search</label>
-          <input type="search" id="{{ search_id }}" name="q" required>
-          <button type="submit">Go</button>
-        </form>
-        {% endif %}
       </div>
     </header>
-    <div class="workspace{% if nav or (page and page.toc) %} with-contents{% endif %}">
+    <div class="workspace{% if nav or has_search or has_outline %} with-contents{% endif %}{% if is_search_page %} search-view{% endif %}">
+      {% if nav or has_search or has_outline %}
+      <aside class="contents" aria-label="Documentation panels">
+        {% if nav %}
+        <details{% if not is_search_page %} open{% endif %}>
+          <summary class="pane-title">Contents</summary>
+          <nav class="site-nav" id="contents-pane" aria-label="Site navigation" tabindex="-1">
+            {{ navigation.tree(nav) }}
+          </nav>
+        </details>
+        {% endif %}
+        {% if has_search %}
+        <section class="search-dock" aria-labelledby="search-pane-title">
+          <h2 class="pane-title" id="search-pane-title">Search</h2>
+          <form class="search" role="search" action="{{ 'search.html'|url|e }}" method="get">
+            <label class="search-label" for="{{ search_id }}">Search terms</label>
+            <input type="search" id="{{ search_id }}" name="q" required>
+            <button type="submit">Search</button>
+          </form>
+          {% block search_results %}{% endblock %}
+        </section>
+        {% endif %}
+        {% if has_outline %}{% include 'toc.html' %}{% endif %}
+      </aside>
+      {% endif %}
       <div class="document-view">
         <div class="document-tabs">
           <div class="document-title">{{ (page_title or config.site_name)|e }}</div>
@@ -49,17 +69,6 @@
           {% block content %}{% if page %}{{ page.content }}{% endif %}{% endblock %}
         </main>
       </div>
-      {% if nav or (page and page.toc) %}
-      <aside class="contents" id="contents-pane" aria-label="Contents pane" tabindex="-1">
-        {% if nav %}
-        <nav class="site-nav" aria-label="Site navigation">
-          <h2 class="pane-title">Contents</h2>
-          {{ navigation.tree(nav) }}
-        </nav>
-        {% endif %}
-        {% include 'toc.html' %}
-      </aside>
-      {% endif %}
     </div>
     {% if config.repo_url or (page and page.edit_url) or config.copyright %}
     <footer class="statusbar">
@@ -70,7 +79,18 @@
     {% endif %}
   </div>
   <script>var base_url = {{ base_url|tojson }};</script>
-  {% for script in config.extra_javascript %}
+  {% if is_search_page and has_search %}
+  <script>
+    {
+      const results = document.getElementById('mkdocs-search-results');
+      if (!new URLSearchParams(window.location.search).get('q')) {
+        results.textContent = 'Enter a search term.';
+      }
+      results.hidden = false;
+    }
+  </script>
+  {% endif %}
+  {% for script in config.extra_javascript if is_search_page or script|string != 'search/main.js' %}
   {{ script|script_tag }}
   {% endfor %}
 </body>

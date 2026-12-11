@@ -3,7 +3,7 @@
   {% for item in items %}
   <li{% if item.active %} class="active"{% endif %}>
     {% if item.is_section %}
-    <span>{{ item.title|e }}</span>
+    <span class="topic-branch">{{ item.title|e }}</span>
     {{ tree(item.children) }}
     {% elif item.is_page %}
     <a href="{{ item.url|url|e }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title|e }}</a>

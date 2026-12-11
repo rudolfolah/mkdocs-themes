@@ -180,11 +180,11 @@ Change `theme.name` in `example/mkdocs.yml` to preview the same content in any t
 
 ### qt-assistant
 
-![Qt Assistant-inspired theme with a document tab, desktop toolbar, and a docked contents pane on the right](screenshots/qt-assistant.png)
+![Qt Assistant-inspired window with a left Contents and Search dock beside a tabbed document](screenshots/qt-assistant.png)
 
 ### qt-docs
 
-![Modern Qt-inspired theme with a green header and a reference outline](screenshots/qt-docs.png)
+![Qt Docs-inspired reference with a left topic tree and a right search and contents rail](screenshots/qt-docs.png)
 
 ### rfc-editor
 

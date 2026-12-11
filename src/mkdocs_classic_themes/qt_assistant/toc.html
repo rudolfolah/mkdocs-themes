@@ -9,9 +9,9 @@
 </ul>
 {% endmacro %}
 
-{% if page and page.toc %}
-<nav class="page-toc" aria-label="On this page">
-  <h2>On this page</h2>
-  {{ tree(page.toc) }}
-</nav>
-{% endif %}
+<details>
+  <summary class="pane-title">On this page</summary>
+  <nav class="page-toc" aria-label="On this page">
+    {{ tree(page.toc) }}
+  </nav>
+</details>

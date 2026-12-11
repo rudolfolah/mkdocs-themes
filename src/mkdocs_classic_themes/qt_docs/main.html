@@ -2,6 +2,8 @@
 {% set home_url = (nav.homepage.url|url) if nav and nav.homepage else base_url %}
 {% set page_title = page.title if page and page.title else global_title|default(none) %}
 {% set search_id = search_query_id|default('site-search') %}
+{% set has_search = 'search' in config.plugins %}
+{% set has_outline = page and page.toc %}
 {% macro ancestors(section) %}
   {% if section.parent %}{{ ancestors(section.parent) }}{% endif %}
   <li>{{ section.title|e }}</li>
@@ -28,41 +30,41 @@
   <header class="masthead">
     <div class="layout-width masthead-inner">
       <a class="site-name" href="{{ home_url|e }}">{{ config.site_name|e }}</a>
-      {% if nav %}
-      <details class="topics">
-        <summary>Topics</summary>
-        <nav class="site-nav" aria-label="Documentation topics">
-          {{ navigation.tree(nav) }}
-        </nav>
-      </details>
-      {% endif %}
-      {% if 'search' in config.plugins %}
+    </div>
+  </header>
+  <div class="layout-width reference-layout{% if nav %} with-topics{% endif %}{% if has_search or has_outline %} with-outline{% endif %}">
+    {% if nav %}
+    <div class="topics">
+      <button class="topics-toggle" type="button" aria-expanded="false" aria-controls="qt-docs-topics" hidden>Topics</button>
+      <nav class="site-nav" id="qt-docs-topics" aria-label="Documentation topics">
+        {{ navigation.tree(nav) }}
+      </nav>
+    </div>
+    {% endif %}
+    {% if has_search or has_outline %}
+    <aside class="reference-outline" aria-label="Reference tools">
+      {% if has_search %}
       <form class="search" role="search" method="get" action="{{ 'search.html'|url|e }}">
         <label for="{{ search_id }}">Search documentation</label>
         <input id="{{ search_id }}" name="q" type="search" placeholder="Search documentation" required>
         <button type="submit">Search</button>
       </form>
       {% endif %}
-    </div>
-  </header>
-  <div class="trail-bar">
-    <nav class="layout-width breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a class="top-link" href="{{ home_url|e }}">Documentation</a></li>
-        {% if page and page.parent %}{{ ancestors(page.parent) }}{% endif %}
-        {% if page_title and not (page and page.is_homepage) %}<li><strong>{{ page_title|e }}</strong></li>{% endif %}
-      </ol>
-    </nav>
-  </div>
-  <div class="layout-width reference-layout{% if page and page.toc %} with-outline{% endif %}">
-    {% if page and page.toc %}
-    <aside class="reference-outline">
-      {% include 'toc.html' %}
+      {% if has_outline %}{% include 'toc.html' %}{% endif %}
     </aside>
     {% endif %}
-    <main id="main-content" tabindex="-1">
-      {% block content %}{% if page %}{{ page.content }}{% endif %}{% endblock %}
-    </main>
+    <div class="reference-document">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a class="top-link" href="{{ home_url|e }}">Documentation</a></li>
+          {% if page and page.parent %}{{ ancestors(page.parent) }}{% endif %}
+          {% if page_title and not (page and page.is_homepage) %}<li><strong aria-current="page">{{ page_title|e }}</strong></li>{% endif %}
+        </ol>
+      </nav>
+      <main id="main-content" tabindex="-1">
+        {% block content %}{% if page %}{{ page.content }}{% endif %}{% endblock %}
+      </main>
+    </div>
   </div>
   {% if config.repo_url or config.copyright or (page and (page.edit_url or page.previous_page or page.next_page)) %}
   <footer class="qt-footer">
@@ -88,6 +90,36 @@
   </footer>
   {% endif %}
   <script>var base_url = {{ base_url|tojson }};</script>
+  {% if nav %}
+  <script>
+  (() => {
+    const topics = document.querySelector('.topics');
+    const toggle = topics.querySelector('.topics-toggle');
+
+    topics.querySelectorAll('.topic-branch').forEach((label, index) => {
+      const children = label.nextElementSibling;
+      const expanded = label.parentElement.classList.contains('active');
+      const button = document.createElement('button');
+      children.id = `qt-docs-branch-${index}`;
+      children.hidden = !expanded;
+      button.type = 'button';
+      button.setAttribute('aria-controls', children.id);
+      button.setAttribute('aria-expanded', expanded);
+      while (label.firstChild) button.append(label.firstChild);
+      label.append(button);
+    });
+
+    topics.addEventListener('click', event => {
+      const button = event.target.closest('.topics-toggle, .topic-branch > button');
+      if (!button) return;
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', expanded);
+      if (button !== toggle) button.parentElement.nextElementSibling.hidden = !expanded;
+    });
+    toggle.hidden = false;
+  })();
+  </script>
+  {% endif %}
   {% for script in config.extra_javascript %}
   {{ script|script_tag }}
   {% endfor %}
