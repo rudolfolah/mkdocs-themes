@@ -1,0 +1,93 @@
+{% import 'nav.html' as navigation with context %}
+{% set home_url = (nav.homepage.url|url) if nav and nav.homepage else base_url %}
+{% set page_title = page.title if page and page.title else global_title|default(none) %}
+{% set has_neighbors = page and (page.previous_page or page.next_page) %}
+{% set search_id = search_query_id|default('site-search') %}
+{% macro ancestors(section) %}
+  {% if section.parent %}{{ ancestors(section.parent) }}{% endif %}
+  <li>{{ section.title|e }}</li>
+{% endmacro %}
+<!doctype html>
+<html lang="{{ config.theme.locale.language|e }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_title and not (page and page.is_homepage) %}{{ page_title|e }} | {% endif %}{{ config.site_name|e }}</title>
+  {% if page and page.is_homepage and config.site_description %}
+  <meta name="description" content="{{ config.site_description|e }}">
+  {% endif %}
+  {% if config.site_author %}<meta name="author" content="{{ config.site_author|e }}">{% endif %}
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url|e }}">{% endif %}
+  {% if config.theme.favicon %}<link rel="icon" href="{{ config.theme.favicon|url|e }}">{% endif %}
+  <link rel="stylesheet" href="{{ 'css/theme.css'|url|e }}">
+  {% for path in config.extra_css %}<link rel="stylesheet" href="{{ path|url|e }}">{% endfor %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="learn-header">
+    <div class="primary-bar">
+      <div class="bar-inner">
+        <a class="top-link" href="{{ home_url|e }}">{{ config.site_name|e }}</a>
+        {% if 'search' in config.plugins %}
+        <form class="site-search" role="search" method="get" action="{{ 'search.html'|url|e }}">
+          <label class="visually-hidden" for="{{ search_id }}">Search documentation</label>
+          <input id="{{ search_id }}" type="search" name="q" placeholder="Search documentation" required>
+          <button type="submit">Search</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="context-bar">
+      <div class="bar-inner">
+        <span class="section-context">{{ (page.parent.title if page and page.parent else 'Documentation')|e }}</span>
+        {% if has_neighbors %}
+        <nav class="page-links" aria-label="Page navigation">
+          {% if page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url|e }}"><span aria-hidden="true">‹</span> Previous</a>{% endif %}
+          {% if page.next_page %}<a rel="next" href="{{ page.next_page.url|url|e }}">Next <span aria-hidden="true">›</span></a>{% endif %}
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="learn-layout{% if nav %} has-navigation{% endif %}">
+    {% if nav %}
+    <aside class="navigation-pane">
+      <nav class="site-nav" aria-labelledby="site-nav-title">
+        <h2 id="site-nav-title">Table of contents</h2>
+        {{ navigation.tree(nav) }}
+      </nav>
+    </aside>
+    {% endif %}
+    <div class="document-pane">
+      <div class="document-trail">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="{{ home_url|e }}">Home</a></li>
+            {% if page and page.parent %}{{ ancestors(page.parent) }}{% endif %}
+            {% if page_title and not (page and page.is_homepage) %}<li>{{ page_title|e }}</li>{% endif %}
+          </ol>
+        </nav>
+        {% if page and page.edit_url %}<a class="edit-link" href="{{ page.edit_url|e }}">Edit this page</a>{% endif %}
+      </div>
+      <div class="document-body{% if page and page.toc %} has-outline{% endif %}">
+        {% include 'toc.html' %}
+        <main id="main-content" tabindex="-1">
+          {% block content %}{% if page %}{{ page.content }}{% endif %}{% endblock %}
+        </main>
+      </div>
+    </div>
+  </div>
+
+  {% if config.repo_url or config.copyright %}
+  <footer class="learn-footer">
+    <div class="bar-inner">
+      {% if config.repo_url %}<a href="{{ config.repo_url|e }}">{{ config.repo_name|default('Repository', true)|e }}</a>{% endif %}
+      {% if config.copyright %}<span>{{ config.copyright }}</span>{% endif %}
+    </div>
+  </footer>
+  {% endif %}
+  <script>var base_url = {{ base_url|tojson }};</script>
+  {% for script in config.extra_javascript %}{{ script|script_tag }}{% endfor %}
+</body>
+</html>

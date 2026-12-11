@@ -1,0 +1,16 @@
+{% macro tree(items) %}
+<ul>
+  {% for item in items %}
+  <li{% if item.active %} class="active"{% endif %}>
+    {% if item.is_section %}
+    <span>{{ item.title|e }}</span>
+    {{ tree(item.children) }}
+    {% elif item.is_page %}
+    <a href="{{ item.url|url|e }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title|e }}</a>
+    {% elif item.is_link %}
+    <a href="{{ item.url|e }}">{{ item.title|e }}</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

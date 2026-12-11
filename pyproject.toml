@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mkdocs-classic-themes"
+version = "0.1.0"
+description = "MkDocs themes inspired by classic manuals and language API references"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["mkdocs>=1.6,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "beautifulsoup4>=4.12,<5"]
+
+[project.entry-points."mkdocs.themes"]
+gnu-info = "mkdocs_classic_themes.gnu_info"
+manpage = "mkdocs_classic_themes.manpage"
+sphinx-classic = "mkdocs_classic_themes.sphinx_classic"
+rubydoc = "mkdocs_classic_themes.rubydoc"
+doxygen = "mkdocs_classic_themes.doxygen"
+javadoc = "mkdocs_classic_themes.javadoc"
+rustdoc = "mkdocs_classic_themes.rustdoc"
+pkgsite = "mkdocs_classic_themes.pkgsite"
+cppreference = "mkdocs_classic_themes.cppreference"
+haddock = "mkdocs_classic_themes.haddock"
+hexdocs = "mkdocs_classic_themes.hexdocs"
+php-manual = "mkdocs_classic_themes.php_manual"
+perldoc = "mkdocs_classic_themes.perldoc"
+gamedev-unity = "mkdocs_classic_themes.gamedev_unity"
+gamedev-godot = "mkdocs_classic_themes.gamedev_godot"
+gamedev-unreal = "mkdocs_classic_themes.gamedev_unreal"
+msdn-classic = "mkdocs_classic_themes.msdn_classic"
+apple-adc = "mkdocs_classic_themes.apple_adc"
+qt-assistant = "mkdocs_classic_themes.qt_assistant"
+gamedev-source = "mkdocs_classic_themes.gamedev_source"
+microsoft-learn = "mkdocs_classic_themes.microsoft_learn"
+apple-docc = "mkdocs_classic_themes.apple_docc"
+qt-docs = "mkdocs_classic_themes.qt_docs"
+docco = "mkdocs_classic_themes.docco"
+rfc-editor = "mkdocs_classic_themes.rfc_editor"
+sqlite = "mkdocs_classic_themes.sqlite"
+smalltalk-browser = "mkdocs_classic_themes.smalltalk_browser"
+hyperspec = "mkdocs_classic_themes.hyperspec"
+ctan-catalog = "mkdocs_classic_themes.ctan_catalog"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["mkdocs_theme.yml", "*.html", "css/*.css"]
+"mkdocs_classic_themes.hexdocs" = ["js/*.js"]

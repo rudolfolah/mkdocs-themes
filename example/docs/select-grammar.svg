@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 106" width="728" height="106">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="m0 0 8 4-8 4z" fill="#41576b"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#41576b" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M12 58h15m87 0h15m91 0h15m76 0h15m85 0h25m86 0h15m115 0h61"/>
+    <path d="M418 58V25q0-12 12-12h234q12 0 12 12v33"/>
+  </g>
+  <g fill="#e8f0f9" stroke="#355f7c">
+    <rect x="28" y="42" width="86" height="32" rx="16"/>
+    <rect x="235" y="42" width="76" height="32" rx="16"/>
+    <rect x="437" y="42" width="85" height="32" rx="16"/>
+  </g>
+  <g fill="#fff" stroke="#355f7c">
+    <rect x="129" y="42" width="91" height="32" rx="4"/>
+    <rect x="326" y="42" width="85" height="32" rx="4"/>
+    <rect x="537" y="42" width="115" height="32" rx="4"/>
+  </g>
+  <g fill="#172e42" text-anchor="middle" font-family="monospace" font-size="15">
+    <text x="71" y="63">SELECT</text>
+    <text x="174" y="63">column</text>
+    <text x="273" y="63">FROM</text>
+    <text x="368" y="63">table</text>
+    <text x="479" y="63">WHERE</text>
+    <text x="594" y="63">expression</text>
+  </g>
+</svg>

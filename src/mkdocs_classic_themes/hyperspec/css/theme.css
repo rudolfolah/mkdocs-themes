@@ -1,0 +1,170 @@
+:root {
+  color: #171717;
+  background: #fff;
+  font: 100%/1.45 "Times New Roman", Times, serif;
+  --line: #aaa99e;
+  --rule: #d4d3c9;
+  --mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem clamp(.75rem, 3vw, 2rem) 2rem;
+  overflow-wrap: anywhere;
+}
+
+main { max-width: 48rem; }
+
+a { color: #173875; }
+a:visited { color: #5c3869; }
+a:hover { text-decoration-thickness: .12em; }
+:focus-visible { outline: 2px solid #315486; outline-offset: 2px; }
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  top: .5rem;
+  left: .5rem;
+  padding: .25rem .5rem;
+  background: #fff;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus { transform: none; }
+
+.masthead, .page-links { border-bottom: 1px solid var(--line); }
+
+.masthead-row, .page-links, .search, .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .65rem;
+}
+
+.masthead-row { justify-content: space-between; }
+.site-name { font-size: 1.55rem; font-weight: bold; line-height: 1.2; }
+.page-links { padding: .65rem 0; }
+.search { max-width: 100%; }
+
+.search input {
+  width: 13rem;
+  max-width: 100%;
+  padding: .12rem .35rem;
+  border: 1px solid #858477;
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.utility {
+  max-width: 100%;
+  padding: .1rem .5rem;
+  border: 1px solid;
+  border-color: #d2d2c8 #858477 #858477 #d2d2c8;
+  border-radius: 0;
+  background: #eeeee7;
+  color: #27344a;
+  font: bold .9rem/1.4 "Times New Roman", Times, serif;
+  cursor: pointer;
+}
+
+a.utility:visited { color: #27344a; }
+.utility:hover { background: #e6e6db; }
+
+.reference-tools { padding: .45rem 0; }
+.reference-tools details + details { margin-top: .35rem; }
+.reference-tools summary { width: fit-content; }
+.reference-tools details[open] > summary { background: #e6e6db; }
+
+.site-nav ul, .page-toc ul {
+  margin: .3rem 0 .4rem;
+  padding-inline-start: 1.5rem;
+}
+
+.site-nav ul ul, .page-toc ul ul { margin: 0; }
+.site-nav li.active > span, .site-nav [aria-current="page"] { font-weight: bold; }
+
+.index-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: .15rem .75rem;
+  margin: .3rem 0 .6rem;
+  padding: 0 0 0 .6rem;
+  border-inline-start: 1px solid var(--rule);
+  list-style: none;
+  font: bold .85rem/1.4 var(--mono);
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; margin: 1.35em 0 .45em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; }
+main h1:first-child { margin-top: 1.15rem; }
+main h2 { padding-bottom: .12rem; border-bottom: 1px solid var(--rule); }
+.headerlink { margin-inline-start: .25em; font-size: .75em; font-weight: normal; }
+
+p, main ul, main ol, dl { margin: .75em 0; }
+blockquote, dd { margin: .6em 0 .6em 1.5em; }
+blockquote { padding-inline-start: .7em; border-inline-start: 1px solid var(--line); }
+dt { font-weight: bold; }
+var { font-style: italic; }
+code, kbd, samp, pre { font: .9em/1.5 var(--mono); }
+
+pre {
+  max-width: 100%;
+  overflow: auto;
+  overflow-wrap: normal;
+  margin: .9rem 0;
+  padding: .55rem .7rem;
+  border-inline-start: 2px solid var(--line);
+  background: #f5f5f0;
+}
+
+pre code { font: inherit; }
+img, svg, video { max-width: 100%; height: auto; }
+
+hr { border: 0; border-top: 1px solid var(--line); }
+
+table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  overflow-wrap: normal;
+  margin: .9rem 0;
+  border-collapse: collapse;
+}
+
+th, td { padding: .25rem .5rem; border: 1px solid var(--line); text-align: start; }
+th { background: #f0f0ea; }
+
+.admonition { margin: 1rem 0; padding: .1rem .7rem; border-inline-start: 2px solid #777b85; }
+.admonition.warning { border-color: #a07039; }
+.admonition-title { font-weight: bold; }
+
+#mkdocs-search-results article { padding: .25rem 0; border-bottom: 1px solid var(--rule); }
+#mkdocs-search-results article h3 { margin-top: .55rem; }
+
+.site-footer {
+  margin-top: 1.5rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+@media print {
+  *, *::before, *::after {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #000 !important;
+  }
+  html, body { max-width: none; margin: 0; padding: 0; background: #fff !important; }
+  .skip-link, .masthead, .site-footer, .headerlink { display: none; }
+  main { max-width: none; }
+  pre, pre code { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; }
+  table { display: table; width: auto; overflow: visible; overflow-wrap: anywhere; }
+}

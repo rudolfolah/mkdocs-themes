@@ -1,0 +1,17 @@
+{% macro tree(items) %}
+<ol>
+  {% for item in items %}
+  <li>
+    <a href="{{ item.url|e }}">{{ item.title|safe }}</a>
+    {% if item.children %}{{ tree(item.children) }}{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% if page and page.toc %}
+<nav class="page-toc" aria-labelledby="toc-label">
+  <h2 id="toc-label">Table of Contents</h2>
+  {{ tree(page.toc) }}
+</nav>
+{% endif %}

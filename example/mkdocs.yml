@@ -1,0 +1,35 @@
+site_name: Classic Theme Demo
+site_description: The same documentation in themes inspired by classic manuals and API references.
+site_author: Classic Theme Demo contributors
+site_url: https://example.org/
+repo_url: https://example.org/classic-themes/
+edit_uri: edit/main/example/docs/
+copyright: Copyright © Classic Theme Demo contributors
+docs_dir: docs
+theme:
+  name: gnu-info
+  favicon: diagram.svg
+plugins: [search]
+extra_css: [extra.css]
+extra_javascript: [extra.js]
+markdown_extensions:
+  - admonition
+  - fenced_code
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+not_in_nav: |
+  /annotated.md
+  /sql-syntax.md
+nav:
+  - Home: index.md
+  - Packages:
+      - Preview stylesheet: packages/preview-style.md
+      - Preview script: packages/preview-script.md
+  - Guide:
+      - Commands:
+          - Install: guide/install.md
+          - Usage: guide/usage.md
+      - Reference: reference.md
+  - MkDocs: https://www.mkdocs.org/

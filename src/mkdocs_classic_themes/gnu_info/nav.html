@@ -1,0 +1,28 @@
+{% macro tree(items) %}
+<ul>
+  {% for item in items %}
+  <li{% if item.active %} class="active"{% endif %}>
+    {% if item.is_section %}
+    <span>{{ item.title|e }}</span>
+    {{ tree(item.children) }}
+    {% elif item.is_page %}
+    <a href="{{ item.url|url|e }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title|e }}</a>
+    {% elif item.is_link %}
+    <a href="{{ item.url|e }}">{{ item.title|e }}</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro first_page_url(items) -%}
+  {%- set first = namespace(url=none) -%}
+  {%- for item in items if (first.url is none) recursive -%}
+    {%- if item.is_page -%}
+      {%- set first.url = item.url -%}
+    {%- elif item.is_section -%}
+      {{- loop(item.children) -}}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- first.url|url|e -}}
+{%- endmacro %}

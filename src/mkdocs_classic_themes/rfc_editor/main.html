@@ -1,0 +1,89 @@
+{% import 'nav.html' as navigation with context %}
+{% set home_url = (nav.homepage.url|url) if nav and nav.homepage else base_url %}
+{% set page_title = page.title if page and page.title else global_title|default(none) %}
+{% set search_id = search_query_id|default('site-search') %}
+<!doctype html>
+<html lang="{{ config.theme.locale.language|e }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_title and not (page and page.is_homepage) %}{{ page_title|e }} | {% endif %}{{ config.site_name|e }}</title>
+  {% if page and page.is_homepage and config.site_description %}
+  <meta name="description" content="{{ config.site_description|e }}">
+  {% endif %}
+  {% if config.site_author %}<meta name="author" content="{{ config.site_author|e }}">{% endif %}
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url|e }}">{% endif %}
+  {% if config.theme.favicon %}<link rel="icon" href="{{ config.theme.favicon|url|e }}">{% endif %}
+  <link rel="stylesheet" href="{{ 'css/theme.css'|url|e }}">
+  {% for path in config.extra_css %}
+  <link rel="stylesheet" href="{{ path|url|e }}">
+  {% endfor %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="masthead-line">
+        <a class="site-name top-link" href="{{ home_url|e }}">{{ config.site_name|e }}</a>
+        {% if config.site_author %}<span>{{ config.site_author|e }}</span>{% endif %}
+      </div>
+      {% if nav or 'search' in config.plugins %}
+      <div class="masthead-tools">
+        {% if nav %}
+        <details class="document-index">
+          <summary>Document index</summary>
+          <nav class="site-nav" aria-label="Document index">
+            {{ navigation.tree(nav) }}
+          </nav>
+        </details>
+        {% endif %}
+        {% if 'search' in config.plugins %}
+        <form class="search" role="search" method="get" action="{{ 'search.html'|url|e }}">
+          <label for="{{ search_id }}">Search documents</label>
+          <div class="search-controls">
+            <input id="{{ search_id }}" name="q" type="search" required>
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    </header>
+    <main id="main-content" tabindex="-1">
+      {% block content %}
+      {% if page %}
+      {% if page.meta.abstract is string and page.meta.abstract|trim %}
+      <section class="abstract" aria-label="Abstract">
+        <h2>Abstract</h2>
+        <p>{{ page.meta.abstract|forceescape }}</p>
+      </section>
+      {% endif %}
+      {% include 'toc.html' %}
+      <article class="specification">{{ page.content }}</article>
+      {% endif %}
+      {% endblock %}
+    </main>
+    {% if config.repo_url or config.copyright or (page and (page.edit_url or page.previous_page or page.next_page)) %}
+    <footer class="document-footer">
+      {% if page and (page.previous_page or page.next_page) %}
+      <nav class="page-links" aria-label="Adjacent documents">
+        {% if page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url|e }}">Previous: {{ page.previous_page.title|e }}</a>{% endif %}
+        {% if page.next_page %}<a rel="next" href="{{ page.next_page.url|url|e }}">Next: {{ page.next_page.title|e }}</a>{% endif %}
+      </nav>
+      {% endif %}
+      {% if config.repo_url or config.copyright or (page and page.edit_url) %}
+      <div class="footer-meta">
+        {% if config.repo_url %}<a href="{{ config.repo_url|e }}">{{ config.repo_name|default('Repository', true)|e }}</a>{% endif %}
+        {% if page and page.edit_url %}<a href="{{ page.edit_url|e }}">Edit this page</a>{% endif %}
+        {% if config.copyright %}<span>{{ config.copyright }}</span>{% endif %}
+      </div>
+      {% endif %}
+    </footer>
+    {% endif %}
+  </div>
+  <script>var base_url = {{ base_url|tojson }};</script>
+  {% for script in config.extra_javascript %}
+  {{ script|script_tag }}
+  {% endfor %}
+</body>
+</html>
